@@ -2,7 +2,7 @@
 
 ## Project Purpose
 
-This package hands off the completed academic content for **Hebden Chemistry 11 — Full Course Knowledge Point Checklist** to Codex for static-site engineering, testing, and GitHub Pages deployment.
+This repository contains the completed academic content and the first maintainable interactive static-site version of **Hebden Chemistry 11 — Full Course Knowledge Point Checklist**.
 
 The intended product is a student-facing interactive checklist with formula rendering, navigation, progress tracking, search, collapsible content, and persistent checkbox states.
 
@@ -52,23 +52,26 @@ Completed:
 - Full-course master Markdown
 - Full-course master DOCX
 - Codex handoff package
+- Interactive semantic HTML and lossless JSON data
+- Stable structural identifiers and course navigation
+- Checkbox progress, per-Unit progress, `localStorage`, reset, search, and collapse controls
+- MathJax, responsive, print, 404, and GitHub Pages packaging
+- Deterministic static QA and browser regression QA
 
 Not yet completed:
 
-- Interactive HTML
-- Maintainable static-site repository
-- Browser QA
-- GitHub Pages deployment package
-- Live deployment
+- Pull Request review and merge into `main`
+- GitHub Pages enablement from `main` and `/root`
+- Production URL regression QA
 
 ## Recommended Next Engineering Step
 
-Build a static-site v1 from `source_markdown.md` while preserving every academic item exactly.
+Review and merge the interactive-site v1 Pull Request, enable GitHub Pages, and run the production regression pass while preserving every academic item exactly.
 
-Recommended baseline structure:
+Current structure:
 
 ```text
-Hebden_Chemistry_11_Site/
+Chemistry11-checklist/
   index.html
   styles.css
   app.js
@@ -78,11 +81,18 @@ Hebden_Chemistry_11_Site/
   DEPLOY_TO_GITHUB_PAGES.md
   FEATURE_BACKLOG.md
   CODEX_QA_CHECKLIST.md
+  README_FOR_CODEX.md
+  CODEX_HANDOFF.md
+  source_markdown.md
+  source_docx.docx
+  scripts/
+    generate_site.py
+    qa_static_site.py
   .nojekyll
   404.html
 ```
 
-Use `data/checklist.json` only when conversion is lossless and formula escaping remains safe.
+`data/checklist.json` and `index.html` are deterministic outputs of the locked Markdown. The generator asserts all academic counts, formula strings, order, and stable identifiers before writing either file.
 
 ## Required Site Features
 
@@ -122,10 +132,10 @@ The final deployed site must not require a backend or build step.
 
 ## GitHub Pages Target
 
-- Recommended repository: `hebden-chemistry-11-checklist`
+- Repository: `Chemistry11-checklist`
 - Branch: `main`
 - Published folder: repository root
-- URL format: `https://{GitHub username}.github.io/hebden-chemistry-11-checklist/`
+- URL format: `https://GITHUB_USERNAME.github.io/Chemistry11-checklist/`
 
 The GitHub username is supplied during deployment.
 
