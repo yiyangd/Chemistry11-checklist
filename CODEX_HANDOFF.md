@@ -5,7 +5,7 @@
 - **Project title:** Hebden Chemistry 11 — Full Course Knowledge Point Checklist
 - **Textbook:** *Hebden: Chemistry 11 — A Workbook for Students*
 - **Subject and course level:** Secondary-school Chemistry 11
-- **Current version:** Academic master v1; Codex handoff package v1
+- **Current version:** Academic master v1; interactive static site v1
 - **Handoff date:** 2026-07-17
 - **Course structure:** 10 Units and no separate Chapters
 
@@ -28,7 +28,7 @@
 
 ### Interactive HTML status
 
-Interactive HTML has **not** been created. The next engineering stage is to create a maintainable static site from `source_markdown.md`.
+Interactive static site v1 has been created from `source_markdown.md` on branch `codex/interactive-site-v1`. The committed HTML and JSON are deterministic outputs of `scripts/generate_site.py`; the student-facing site has no runtime build or JSON-fetch dependency.
 
 ### Source integrity
 
@@ -54,9 +54,9 @@ These rules are non-negotiable:
 11. Preserve chemical formulas, charges, subscripts, phase symbols, reaction arrows, and LaTeX delimiters.
 12. The trailing `Next Step Prompt` in the source Markdown is workflow metadata, not academic checklist content. Keep the source file unchanged, but omit that workflow metadata from the student-facing website.
 
-## 4. Required Future Site Features
+## 4. Interactive Site v1 Features
 
-The first complete site version must include:
+The first complete site version includes:
 
 - MathJax formula rendering
 - Stable Unit navigation
@@ -75,10 +75,10 @@ The first complete site version must include:
 - Print-friendly formatting
 - GitHub Pages compatibility
 
-## 5. Recommended Engineering Structure
+## 5. Engineering Structure
 
 ```text
-Hebden_Chemistry_11_Site/
+Chemistry11-checklist/
   index.html
   styles.css
   app.js
@@ -88,11 +88,18 @@ Hebden_Chemistry_11_Site/
   DEPLOY_TO_GITHUB_PAGES.md
   FEATURE_BACKLOG.md
   CODEX_QA_CHECKLIST.md
+  README_FOR_CODEX.md
+  CODEX_HANDOFF.md
+  source_markdown.md
+  source_docx.docx
+  scripts/
+    generate_site.py
+    qa_static_site.py
   .nojekyll
   404.html
 ```
 
-Use `data/checklist.json` only when it improves maintainability without risking content loss, formula escaping, broken page ranges, or altered KP ordering. A semantic HTML source generated directly from the locked Markdown is acceptable when it is safer.
+`data/checklist.json` and semantic `index.html` are generated together from the locked Markdown. The generator asserts the academic baseline and stable IDs, and `--check` proves both committed files are current. The HTML contains the complete checklist so direct local opening does not depend on `fetch()`.
 
 ## 6. Testing Requirements
 
@@ -139,10 +146,10 @@ Use `data/checklist.json` only when it improves maintainability without risking 
 ## 7. Deployment Target
 
 - **Platform:** GitHub Pages
-- **Recommended repository name:** `hebden-chemistry-11-checklist`
+- **Repository name:** `Chemistry11-checklist`
 - **Branch:** `main`
 - **Published folder:** repository root
-- **URL format:** `https://{GitHub username}.github.io/hebden-chemistry-11-checklist/`
+- **URL format:** `https://GITHUB_USERNAME.github.io/Chemistry11-checklist/`
 
 The GitHub username is selected at deployment time; all other deployment values are fixed above.
 
@@ -159,14 +166,6 @@ The GitHub username is selected at deployment time; all other deployment values 
 - The source Markdown contains workflow metadata after `## Next Step Prompt`; it must not appear in the student-facing site.
 - Optional-item progress policy must be explicit and consistently implemented.
 
-## 9. Recommended First Engineering Milestone
+## 9. Next Engineering Milestone
 
-Create a content-faithful static-site v1 before adding nonessential features:
-
-1. Parse the locked Markdown without altering text.
-2. Generate semantic HTML and stable anchor IDs.
-3. Implement checkboxes, overall progress, per-Unit progress, and `localStorage`.
-4. Add search and expand/collapse.
-5. Configure MathJax.
-6. Run `CODEX_QA_CHECKLIST.md`.
-7. Only after the baseline passes, begin feature-backlog work.
+After Pull Request review and merge, enable GitHub Pages from `main` at `/root`, run production regression QA, and then continue with the remaining items in `FEATURE_BACKLOG.md`. Academic changes remain outside the engineering scope unless separately authorized.
